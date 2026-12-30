@@ -25,6 +25,11 @@ DEFAULT_REFERER: Final[str] = "https://www.bilibili.com"
 HTTP_TIMEOUT_SECONDS: Final[int] = 12
 HTTP_MAX_RETRIES: Final[int] = 3
 HTTP_BACKOFF_BASE: Final[float] = 0.6  # seconds; exponential backoff base
+BCUT_MAX_RETRIES: Final[int] = 3
+BCUT_BACKOFF_BASE: Final[float] = 0.6
+YTDLP_RETRIES: Final[int] = 3
+YTDLP_FRAGMENT_RETRIES: Final[int] = 3
+YTDLP_EXTRACTOR_RETRIES: Final[int] = 3
 
 # Per-stage budgets (seconds). A single hung stage surfaces a specific error
 # fast, instead of the whole request blocking until processing_timeout.

@@ -20,7 +20,13 @@ from pathlib import Path
 
 import yt_dlp
 
-from ..core.constants import QUALITY_TO_KBPS, YTDLP_SOCKET_TIMEOUT_SECONDS
+from ..core.constants import (
+    QUALITY_TO_KBPS,
+    YTDLP_EXTRACTOR_RETRIES,
+    YTDLP_FRAGMENT_RETRIES,
+    YTDLP_RETRIES,
+    YTDLP_SOCKET_TIMEOUT_SECONDS,
+)
 from ..core.exceptions import DownloadError, TranscriptionError
 from ..core.logging import get_logger
 from ..core.types import AudioDownloadResult, TranscriptResult, TranscriptSegment
@@ -156,6 +162,9 @@ class YtDlpDownloader:
             "quiet": True,
             "no_warnings": True,
             "socket_timeout": YTDLP_SOCKET_TIMEOUT_SECONDS,
+            "retries": YTDLP_RETRIES,
+            "fragment_retries": YTDLP_FRAGMENT_RETRIES,
+            "extractor_retries": YTDLP_EXTRACTOR_RETRIES,
         }
         cookiefile = self._cookiefile_for(video_url)
         if cookiefile:
@@ -235,6 +244,9 @@ class YtDlpDownloader:
             "quiet": True,
             "no_warnings": True,
             "socket_timeout": YTDLP_SOCKET_TIMEOUT_SECONDS,
+            "retries": YTDLP_RETRIES,
+            "fragment_retries": YTDLP_FRAGMENT_RETRIES,
+            "extractor_retries": YTDLP_EXTRACTOR_RETRIES,
         }
         cookiefile = self._cookiefile_for(video_url)
         if cookiefile:
